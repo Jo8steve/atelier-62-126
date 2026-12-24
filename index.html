@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d8405c">
+<title>Un cadeau pour toi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8405c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Ccircle cx='20' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='20' r='2.5'/%3E%3Ccircle cx='20' cy='20' r='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#d8405c;--dark:#a82443;--ink:#36182a;--wall:#bfe0e6;--floor:#e9c9a4;--yel:#ffcf4a;--pink:#ffe3e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body.closed{overflow:hidden;height:100dvh}
+h1,h2,.sign{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0;max-width:34em}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+
+/* Papier cadeau en tissu vichy */
+#wrap{position:fixed;inset:0;z-index:10;overflow:hidden;transition:visibility 0s 1.9s}
+.half{position:absolute;top:0;bottom:0;width:50.2%;background-color:#fff;
+ background-image:linear-gradient(90deg,rgba(216,64,92,.55) 50%,transparent 50%),linear-gradient(rgba(216,64,92,.55) 50%,transparent 50%);background-size:56px 56px;transition:transform 1.3s .55s cubic-bezier(.7,0,.2,1)}
+.half.l{left:0;background-position:right top;border-right:2px dashed #fff}.half.r{right:0;background-position:left top}
+.rib{position:absolute;background:var(--dark);transition:transform .7s .25s ease-in}
+.rib.v{left:50%;top:0;bottom:0;width:46px;margin-left:-23px}.rib.h{top:50%;left:0;right:0;height:46px;margin-top:-23px}
+.rib::after{content:"";position:absolute;border:0 dashed #ffb9c4}
+.rib.v::after{inset:0 6px;border-width:0 2px}.rib.h::after{inset:6px 0;border-width:2px 0}
+#open{position:absolute;left:50%;top:50%;width:min(74vw,330px);transform:translate(-50%,-50%);background:none;padding:0;transition:transform .6s,opacity .5s .15s}
+#open svg{display:block;width:100%;overflow:visible;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.tag{position:absolute;left:50%;transform:translateX(-50%);background:#fff;text-align:center;padding:18px 26px;border-radius:10px;width:max-content;max-width:88vw;box-shadow:0 5px 0 rgba(120,20,45,.28);transition:opacity .35s}
+.tag.a{top:11%}.tag.b{bottom:12%;background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;pointer-events:none}
+.tag h2{font-size:clamp(28px,7vw,40px)}
+.opened #wrap{visibility:hidden}.opened .tag{opacity:0}
+.opened .l{transform:translateX(-102%)}.opened .r{transform:translateX(102%)}
+.opened .rib.v{transform:translateY(110%)}.opened .rib.h{transform:translateX(110%)}
+.opened #open{transform:translate(-50%,-50%) scale(1.5) rotate(14deg);opacity:0}
+
+/* Boutons de couture qui tombent */
+.bt{position:fixed;top:-50px;z-index:11;pointer-events:none;animation:fall var(--d) var(--w) ease-in both}
+@keyframes fall{to{transform:translate(var(--x),115vh) rotate(var(--r))}}
+
+/* Atelier */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100svh;background:var(--pink)}
+.txt{padding:48px clamp(24px,4vw,72px);align-self:center;display:grid;gap:20px}
+.scene{background:var(--wall);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.scene svg{display:block;width:100%;max-height:calc(100svh - 190px);overflow:visible}
+.panel{position:relative;background:var(--floor);padding:4px 20px 26px;display:grid;justify-items:center}
+#cm{font:400 32px/1 "Yeseva One",Georgia,serif;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.box{background:#fff;border-radius:18px;box-shadow:0 5px 0 #c79f74;display:flex;align-items:center;gap:6px;padding:8px;max-width:100%}
+.box button{background:#f3eef0;min-height:54px;border-radius:12px;padding:6px 14px;font-weight:800;font-size:15px;line-height:1.2;user-select:none;-webkit-user-select:none}
+.box .ar{width:54px;padding:0;background:var(--red);color:#fff;touch-action:none}.box .ar svg{width:22px;margin:auto;max-height:none}
+.box button:active{transform:translateY(2px)}
+.box button[aria-pressed=true]{background:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:#fff;min-height:46px;padding:8px 18px;border-radius:23px;font-weight:700;border:2px solid var(--red)}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.it{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}.it.off{transform:translateY(-70px);opacity:0}
+
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
+.big b{display:block;font:400 clamp(30px,4vw,48px)/1.1 "Yeseva One",Georgia,serif;white-space:nowrap}
+.red{background:var(--red);color:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.duo img{width:100%;height:100%;max-height:640px;object-fit:cover}
+.duo>div{align-self:center;display:grid;gap:18px;padding:clamp(40px,6vw,88px) max(5vw,20px)}
+.sky{background:var(--wall)}.blush{background:var(--pink)}
+.poses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,72px);margin-top:36px}
+.poses figure{margin:0}.poses figcaption b{display:block;font-size:20px}
+
+/* Bon cadeau */
+.gift{background-color:#fff;background-image:linear-gradient(90deg,rgba(216,64,92,.5) 50%,transparent 50%),linear-gradient(rgba(216,64,92,.5) 50%,transparent 50%);background-size:48px 48px}
+.card{max-width:720px;margin:auto;background:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 0 rgba(120,20,45,.3)}
+.card>div{border:3px dashed var(--red);border-radius:8px;padding:clamp(28px,6vw,56px) clamp(18px,5vw,48px);display:grid;gap:18px;justify-items:center;text-align:center}
+.sign{font-size:26px;color:var(--dark)}
+.again{background:var(--ink);color:#fff;font-weight:800;border-radius:26px;min-height:52px;padding:10px 26px;margin-top:8px}
+footer{background:var(--ink);color:#f6dfe6;padding:22px max(5vw,20px);font-size:14px;text-align:center}footer p{margin:auto}
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding:28px 20px 20px;gap:12px}.txt h1{font-size:clamp(28px,8.6vw,44px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}.chips button{flex:none}.scene{order:0}
+ .duo{grid-template-columns:minmax(0,1fr)}.duo img{max-height:440px}.duo.rev img{order:-1}
+ .big{grid-template-columns:1fr 1fr}
+ .box .t{padding:6px 9px;font-size:13px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="closed">
+<div id="wrap">
+ <div class="half l"></div><div class="half r"></div>
+ <div class="rib h"></div><div class="rib v"></div>
+ <div class="tag a"><h2>Un cadeau pour toi</h2></div>
+ <button id="open" aria-label="Ouvrir le cadeau">
+  <svg viewBox="0 0 330 240">
+   <path d="M150 130 92 236l34-12 20 16 32-96z" fill="#8c1a36"/><path d="M180 130l58 106-34-12-20 16-32-96z" fill="#8c1a36"/>
+   <path d="M165 120C130 40 40 10 14 54s10 128 60 122 70-34 91-56z" fill="#c32f50"/><path d="M165 120C200 40 290 10 316 54s-10 128-60 122-70-34-91-56z" fill="#c32f50"/>
+   <path d="M150 116C112 72 60 56 46 80s14 66 44 64 44-14 60-28z" fill="#8c1a36"/><path d="M180 116c38-44 90-60 104-36s-14 66-44 64-44-14-60-28z" fill="#8c1a36"/>
+   <path d="M150 106C110 44 50 30 28 58" fill="none" stroke="#ff9aac" stroke-width="4" stroke-linecap="round"/><path d="M180 106c40-62 100-76 122-48" fill="none" stroke="#ff9aac" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="165" cy="118" r="37" fill="#d9a35c"/><circle cx="165" cy="114" r="37" fill="#ffcf4a"/><circle cx="165" cy="114" r="27" fill="none" stroke="#e0a72c" stroke-width="4"/>
+   <g fill="#8a5a10"><circle cx="156" cy="105" r="4.5"/><circle cx="174" cy="105" r="4.5"/><circle cx="156" cy="123" r="4.5"/><circle cx="174" cy="123" r="4.5"/></g>
+   <path d="M156 105l18 18M174 105l-18 18" stroke="#a82443" stroke-width="4"/>
+  </svg>
+ </button>
+ <div class="tag b">Touche le nœud pour l’ouvrir</div>
+</div>
+
+<main id="main" inert>
+<section class="hero">
+ <div class="txt">
+  <h1 id="title" tabindex="-1" style="outline:0">Ton nouveau bureau de couture</h1>
+  <p>Il est électrique : il monte et il descend, tout seul, à la hauteur qu’il te faut. Et il est assez grand pour accueillir tout ton matériel.</p>
+  <p><b>Essaie-le : pose tes affaires dessus, puis fais-le monter.</b></p>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="scene">
+  <svg viewBox="0 0 800 770" role="img" aria-label="Dessin du bureau, avec le matériel de couture posé dessus">
+   <defs>
+    <linearGradient id="oak" x2="1"><stop stop-color="#e3b67c"/><stop offset="1" stop-color="#d29d5c"/></linearGradient>
+    <linearGradient id="leg" x2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f2f3f3"/><stop offset="1" stop-color="#cfd8da"/></linearGradient>
+   </defs>
+   <rect x="-2000" y="-2000" width="5000" height="2720" fill="#bfe0e6"/>
+   <rect x="-2000" y="700" width="5000" height="22" fill="#fff"/>
+   <rect x="-2000" y="722" width="5000" height="400" fill="#e9c9a4"/>
+   <path d="M-620 14Q-280 84 60 14 400 84 740 14 1080 84 1420 14" fill="none" stroke="#36182a" stroke-width="3"/>
+   <g id="flags"></g>
+   <g transform="translate(600 205)"><circle r="74" fill="#d9a35c"/><circle r="64" fill="#fffaf2"/><path d="M0 46C-4 20 4 8 0-14" fill="none" stroke="#3f8a5b" stroke-width="5" stroke-linecap="round"/><path d="M0 26q-24-2-28-20 24 0 28 20M1 14q22-4 24-20-22 2-24 20" fill="#3f8a5b"/><g fill="#d8405c"><circle cy="-34" r="12"/><circle cx="-14" cy="-22" r="12"/><circle cx="14" cy="-22" r="12"/><circle cx="-9" cy="-8" r="12"/><circle cx="9" cy="-8" r="12"/></g><circle cy="-20" r="9" fill="#ffcf4a"/><rect x="-9" y="-87" width="18" height="16" rx="3" fill="#b98547"/></g>
+   <g id="tape"></g>
+   <ellipse cx="430" cy="742" rx="330" ry="12" fill="#cfa679"/>
+   <g fill="#fff"><path d="M385 560h90l22 180h-14l-20-166h-66l-20 166h-14z" fill="#c98f50"/><rect x="384" y="648" width="92" height="10" fill="#b57c40"/><rect x="368" y="542" width="124" height="22" rx="11" fill="#d8405c"/></g>
+   <g id="legs"></g>
+   <g id="desk">
+    <rect x="150" y="18" width="560" height="26" fill="#d9d5cd"/><rect x="150" y="38" width="560" height="6" fill="#bdb8ae"/>
+    <rect x="560" y="18" width="76" height="14" rx="5" fill="#fff"/><path d="M578 27l4-5 4 5M600 23l4 5 4-5" fill="none" stroke="#8a8f92" stroke-width="2"/>
+    <path d="M128 18v14q0 10 10 10t10-10" fill="none" stroke="#fff" stroke-width="6"/>
+    <rect x="110" width="640" height="18" rx="3" fill="url(#oak)"/><path d="M110 15h640" stroke="#b27d40" stroke-width="3"/><path d="M130 5h210M390 7h180M600 4h130" stroke="#f0cb98" stroke-width="2"/>
+    <g class="it" data-k="lampe"><rect x="122" y="-8" width="62" height="8" rx="4" fill="#36182a"/><path d="M152-6 136-92 219-182" fill="none" stroke="#36182a" stroke-width="6" stroke-linejoin="round"/><path d="M196-122l70 0-20-46a22 22 0 0 0-32 0z" transform="rotate(-18 210 -150)" fill="#ffcf4a"/></g>
+    <g class="it" data-k="machine">
+     <path d="M214-26h196q8 0 8 8v18H206v-18q0-8 8-8z" fill="#fff"/><path d="M206-8h212v8H206z" fill="#d9e0e2"/>
+     <path d="M356-24v-54H270v14h-44v-34q0-32 32-32h122q32 0 32 32v74z" fill="#fff"/><path d="M394-129q18 5 18 31v74h-18z" fill="#dfe6e8"/>
+     <path d="M226-100h186v12H226z" fill="#d8405c"/><circle cx="384" cy="-58" r="13" fill="#ffcf4a"/><path d="M384-58v-10" stroke="#36182a" stroke-width="3"/><circle cx="296" cy="-112" r="6" fill="#bfe0e6"/><circle cx="318" cy="-112" r="6" fill="#bfe0e6"/>
+     <rect x="412" y="-92" width="12" height="40" rx="5" fill="#a9b6ba"/><path d="M242-64v26" stroke="#7d8a8f" stroke-width="5"/><path d="M242-38v12" stroke="#36182a" stroke-width="2"/><path d="M232-28h22" stroke="#7d8a8f" stroke-width="4"/>
+     <rect x="348" y="-158" width="24" height="26" fill="#d8405c"/><path d="M343-160h34M343-131h34" stroke="#d9a35c" stroke-width="5"/>
+     <path d="M178-22q40-10 92 0l4 14h-96z" fill="#ff9aac"/><path d="M184-15h84" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+    <g class="it" data-k="surjeteuse">
+     <path d="M438-34h100V0H438z" fill="#8fc3cf"/><path d="M438-90q0-10 10-10h80q10 0 10 10v56h-46v-28h-54z" fill="#fff"/><path d="M522-100h6q10 0 10 10V0h-16z" fill="#6ea9b7"/>
+     <path d="M448-100v-54h80" fill="none" stroke="#7d8a8f" stroke-width="3"/>
+     <g stroke="#d9a35c" stroke-width="4"><path d="M452-104h20M476-104h20M500-104h20"/></g>
+     <path d="M454-106l4-28h8l4 28z" fill="#ffcf4a"/><path d="M478-106l4-28h8l4 28z" fill="#d8405c"/><path d="M502-106l4-28h8l4 28z" fill="#3f8a5b"/><g fill="#36182a"><circle cx="470" cy="-80" r="5"/><circle cx="488" cy="-80" r="5"/><circle cx="506" cy="-80" r="5"/></g>
+    </g>
+    <g class="it" data-k="tissus"><rect x="556" y="-22" width="112" height="22" rx="9" fill="#d8405c"/><path d="M566-11h92" stroke="#fff" stroke-width="3" stroke-dasharray="3 9"/><rect x="562" y="-43" width="102" height="21" rx="9" fill="#ffcf4a"/><rect x="557" y="-64" width="108" height="21" rx="9" fill="#3b7d92"/><path d="M567-54h90" stroke="#fff" stroke-width="3"/><rect x="566" y="-84" width="96" height="20" rx="9" fill="#ffe3e4"/><path d="M576-74h78" stroke="#d8405c" stroke-width="4" stroke-dasharray="4 8"/></g>
+    <g class="it" data-k="bobines" id="spools"></g>
+    <g class="it" data-k="ciseaux"><path d="M139 40l-9 62M139 40l9 62" stroke="#8a979b" stroke-width="7" stroke-linecap="round" transform="rotate(180 139 82)"/><g fill="none" stroke="#d8405c" stroke-width="7"><ellipse cx="128" cy="52" rx="10" ry="14"/><ellipse cx="150" cy="52" rx="10" ry="14"/></g></g>
+   </g>
+  </svg>
+  <div class="panel"><output id="cm"></output><div class="box" role="group" aria-label="Commande du bureau">
+   <button class="ar" id="up" aria-label="Monter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l8-8 8 8"/></svg></button>
+   <button class="ar" id="down" aria-label="Descendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8 8 8-8"/></svg></button>
+   <button class="t" data-h="72">Assise<br>pour coudre</button><button class="t" data-h="100">Debout<br>pour couper</button>
+  </div></div>
+ </div>
+</section>
+
+<section class="band red"><div class="in"><ul class="big">
+ <li><b>160 × 80</b>centimètres de plateau, pour tout étaler</li><li><b>62 à 126</b>centimètres de haut, au choix</li><li><b>2 moteurs</b>pour monter et descendre à ta place</li><li><b>10 ans</b>de garantie</li>
+</ul></div></section>
+
+<section class="band"><div class="in"><h2>Deux hauteurs, deux façons de coudre</h2><div class="poses">
+ <figure><img src="img/bas.jpg" alt="Le bureau en position basse" loading="lazy"><figcaption><b>En bas</b>Bien assise devant la machine, pour piquer, surfiler et ourler.</figcaption></figure>
+ <figure><img src="img/haut.jpg" alt="Le bureau en position haute" loading="lazy"><figcaption><b>En haut</b>Debout, pour tracer un patron et couper le tissu sans te pencher.</figcaption></figure>
+</div></div></section>
+
+<section class="duo sky"><img src="img/commande.jpg" alt="Une main appuie sur la commande placée sous le plateau" loading="lazy"><div><h2>Un bouton, et il bouge</h2><p>La commande est glissée sous le plateau. Tu peux régler deux positions à l’avance et les retrouver ensuite.</p><p>S’il rencontre un obstacle en chemin, il s’arrête et repart légèrement en arrière.</p></div></section>
+<section class="duo rev blush"><div><h2>Un beau plateau en chêne</h2><p>Un placage chêne clair, facile à nettoyer d’un coup de chiffon, sur des pieds blancs.</p><p>Les câbles de la machine, de la surjeteuse et de la lampe se rangent dans une gaine sous le plateau. Et deux crochets sont là pour suspendre ce que tu veux.</p></div><img src="img/chene.jpg" alt="Détail du plateau en chêne" loading="lazy"></section>
+
+<section class="band gift"><div class="card"><div>
+ <h2>Bon pour un bureau de couture</h2>
+ <p>Ce bon t’offre ton bureau électrique en chêne et blanc, pour installer tout ton matériel et coudre confortablement, assise ou debout.</p>
+ <p class="sign">Avec tout mon amour</p>
+ <button class="again" id="again">Remballer le cadeau</button>
+</div></div></section>
+</main>
+<footer><p>Bureau assis-debout MITTZON, 160 × 80 cm. Photos : IKEA.</p></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cols=['#d8405c','#ffcf4a','#3b7d92','#fff','#ff9aac','#3f8a5b'];
+/* décor */
+$('#flags').innerHTML=Array.from({length:24},(_,i)=>{const x=-560+i*80,u=((x-60)%680+680)%680/680,y=14+140*u*(1-u);return `<path d="M${x-26} ${y}h52l-26 50z" fill="${cols[i%5]}"/>`}).join('');
+let t='<rect x="18" y="190" width="56" height="550" fill="#ffcf4a"/><path d="M68 190h6v550h-6z" fill="#e6b22f"/>';
+for(let c=5;c<=135;c+=5)t+=`<path d="M18 ${740-c*4}h${c%10?10:16}" stroke="#36182a" stroke-width="2.5"/>`+(c%20?'':`<text x="38" y="${740-c*4+6}" font-size="15" font-weight="800" fill="#36182a" font-family="Nunito Sans,sans-serif">${c}</text>`);
+$('#tape').innerHTML=t+'<g id="mark"><path d="M74 9l30-15v30z" fill="#36182a"/></g>';
+$('#spools').innerHTML=[[676,0,2],[704,0,0],[690,-40,5]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><path d="M3-34h20v30H3z" fill="${cols[c]}"/><path d="M3-26h20M3-18h20M3-10h20" stroke="#0002" stroke-width="2"/><rect y="-39" width="26" height="6" rx="2" fill="#d9a35c"/><rect y="-6" width="26" height="6" rx="2" fill="#b98547"/></g>`).join('');
+/* hauteur */
+let h=72,goal=72,raf=0,last=0;
+const draw=()=>{const y=740-h*4;$('#desk').setAttribute('transform',`translate(0 ${y})`);
+ $('#legs').innerHTML=[186,644].map(x=>{const mid=y+44+(520-y-44)*.45;return `<rect x="${x+7}" y="${y+18}" width="20" height="${722-y}" fill="url(#leg)"/><rect x="${x+3}" y="${mid}" width="28" height="${722-mid}" fill="url(#leg)"/><path d="M${x+3} ${mid}h28" stroke="#b8c4c7" stroke-width="2"/><rect x="${x}" y="522" width="34" height="212" fill="url(#leg)"/><path d="M${x} 522h34" stroke="#b8c4c7" stroke-width="2"/><rect x="${x-22}" y="728" width="78" height="14" rx="5" fill="#fff"/><path d="M${x-18} 741h70" stroke="#b8c4c7" stroke-width="3"/>`}).join('');
+ $('#mark').setAttribute('transform',`translate(0 ${y})`);$('#cm').textContent=Math.round(h)+' cm';
+ $$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(h-b.dataset.h)<.5))};
+const step=n=>{const d=Math.min(.25,(n-last)/1000)*24;last=n;h=Math.abs(goal-h)<=d?goal:h+Math.sign(goal-h)*d;draw();raf=h===goal?0:requestAnimationFrame(step)};
+const go=g=>{goal=Math.max(62,Math.min(126,g));if(calm&&g!==h){h=goal;return draw()}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+for(const [id,g,s] of [['#up',126,1],['#down',62,-1]]){const b=$(id);let held=false;
+ b.addEventListener('pointerdown',e=>{held=true;b.setPointerCapture(e.pointerId);calm?go(h+s*5):go(g)});
+ const stop=()=>{if(held){held=false;if(!calm)goal=Math.max(62,Math.min(126,Math.round(h+s*2)))}};
+ b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('click',e=>{if(e.detail===0)go(goal+s*4)})}
+$$('[data-h]').forEach(b=>b.onclick=()=>go(+b.dataset.h));
+/* matériel */
+const kit=[['machine','Machine à coudre',1],['lampe','Lampe',1],['tissus','Tissus',1],['surjeteuse','Surjeteuse',0],['bobines','Bobines de fil',0],['ciseaux','Ciseaux',0]];
+$('#chips').innerHTML=kit.map(([k,l,on])=>`<button id="k-${k}" data-t="${k}" aria-pressed="${!!on}">${l}</button>`).join('');
+const sync=b=>$(`[data-k=${b.dataset.t}]`).classList.toggle('off',b.getAttribute('aria-pressed')!=='true');
+$$('[data-t]').forEach(b=>{sync(b);b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');sync(b)}});
+draw();
+/* ouverture */
+const rain=()=>{if(calm)return;for(let i=0;i<34;i++){const e=document.createElement('div'),s=18+Math.random()*24;e.className='bt';
+ e.style.cssText=`left:${Math.random()*100}vw;width:${s}px;--d:${2+Math.random()*2}s;--w:${.4+Math.random()*1.3}s;--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg`;
+ const c=cols[i%6];e.innerHTML=`<svg viewBox="0 0 40 40" style="display:block"><circle cx="20" cy="20" r="19" fill="${c}"/><circle cx="20" cy="20" r="14" fill="none" stroke="#0002" stroke-width="2"/><g fill="#36182a"><circle cx="15" cy="15" r="2.6"/><circle cx="25" cy="15" r="2.6"/><circle cx="15" cy="25" r="2.6"/><circle cx="25" cy="25" r="2.6"/></g></svg>`;
+ e.onanimationend=()=>e.remove();document.body.append(e)}};
+$('#open').onclick=()=>{if(document.body.classList.contains('opened'))return;scrollTo(0,0);document.body.className='opened';$('#main').inert=false;rain();
+ setTimeout(()=>{$('#title').focus({preventScroll:true});go(100)},calm?0:1900)};
+$('#again').onclick=()=>{scrollTo({top:0,behavior:'instant'});document.body.className='closed';$('#main').inert=true;goal=h=72;draw();$('#open').focus({preventScroll:true})};
+}
+</script>
+</body>
+</html>
